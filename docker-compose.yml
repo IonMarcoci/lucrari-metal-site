@@ -1,0 +1,10 @@
+﻿version: '3.8'
+services:
+  metal-site:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/clients_data.db:/app/clients_data.db
+    environment:
+      - NODE_ENV=production

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicii - Lucrări din Metal</title>
+  <meta name="description" content="Toate serviciile noastre de prelucrare și montaj metalic: tăiere, sudură, vopsire, proiectare, consultanță. Calculator de preț rapid și ofertă gratuită.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --accent-color: #e67e22;
+      --light-color: #ecf0f1;
+      --dark-color: #34495e;
+      --font-sans: 'Poppins', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth;}
+    body {
+      font-family: var(--font-sans);
+      background: var(--light-color);
+      color: var(--dark-color);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    nav.main-nav {
+      display: flex; justify-content: space-between; align-items: center; background: var(--primary-color);
+      padding: 0.7rem 2rem; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 10px rgba(44,62,80,0.06);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+    .logo-nav {
+      display: flex;
+      align-items: center;
+    }
+    .logo-nav img {
+      width: 140px;
+      height: auto;
+      display: block;
+      margin-right: 0.4rem;
+    }
+    nav.main-nav ul {
+      display: flex; list-style: none; gap: 0.3rem; margin-left: 0; padding-left: 0;
+    }
+    nav.main-nav li+li {margin-left: 0.1rem;}
+    nav.main-nav a {
+      color: white; text-decoration: none; font-weight: 500; font-size: 1rem;
+      transition: color 0.3s; position: relative; padding: 0.5rem 0.7rem; display: inline-block;
+    }
+    nav.main-nav a::after {
+      content: ""; display: block; width: 0; height: 2px; background: var(--accent-color);
+      transition: width 0.3s; position: absolute; bottom: -2px; left: 0;
+    }
+    nav.main-nav a:hover { color: var(--accent-color);}
+    nav.main-nav a:hover::after { width: 100%; }
+    nav.main-nav form { display: flex; margin-left: 1rem;}
+    nav.main-nav input[type="search"] {
+      padding: 0.4rem 0.7rem; border: none; border-radius: 0.25rem 0 0 0.25rem; outline: none; font-size: 1rem;
+    }
+    nav.main-nav button[type="submit"] {
+      padding: 0.4rem 0.9rem; border: none; background: var(--accent-color); color: white;
+      border-radius: 0 0.25rem 0.25rem 0; cursor: pointer; font-size: 1rem; font-weight: 600;
+      transition: background 0.3s;
+    }
+    nav.main-nav button[type="submit"]:hover { background: var(--dark-color); }
+    .hero-servicii {
+      background: linear-gradient(rgba(44,62,80,0.72),rgba(44,62,80,0.32)), url('img/hero-servicii.jpg') center/cover no-repeat;
+      color: white; text-align: center; padding: 4.7rem 2rem 3.2rem 2rem; min-height: 320px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      animation: fadeInDown 1.1s;
+    }
+    .hero-servicii h1 { font-size: 2.3rem; font-weight: 700; margin-bottom: 1.3rem;}
+    .hero-servicii .desc { font-size: 1.14rem; margin-bottom: 1.2rem; color: #ffe3c7;}
+    .hero-servicii .cta-btn {
+      background: var(--accent-color); color: white; font-weight: 700; border-radius: 2rem; font-size: 1.12rem; padding: 0.8rem 2rem;
+      text-decoration: none; transition: background 0.3s; box-shadow: 0 2px 12px rgba(230,126,34,0.13); display: inline-block;
+    }
+    .hero-servicii .cta-btn:hover { background: #b65c11;}
+    .services-section {max-width:1100px;margin:2rem auto 2rem auto;}
+    .services-title {color:var(--primary-color);font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:1.2rem;}
+    .services-grid {display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;}
+    .service-card {
+      background:#fff;border-radius:0.9rem;box-shadow:0 2px 10px rgba(44,62,80,0.09);
+      padding:1.4rem 1rem 1.1rem 1rem;max-width:220px;text-align:center;transition:transform .2s;
+      cursor:pointer;position:relative;overflow:hidden;flex:1 1 210px;min-width:190px;
+      display: flex; flex-direction:column;align-items:center;justify-content:flex-start;
+    }
+    .service-card .icon {font-size:2.1rem;color:var(--accent-color);margin-bottom:0.7rem;}
+    .service-card .title {font-weight:600;color:var(--primary-color);margin-bottom:0.4rem;}
+    .service-card .desc {font-size:0.99rem;min-height:42px;}
+    .service-card:hover {transform:scale(1.045);}
+    /* CALCULATOR PREȚ */
+    .calculator-section {background:#fff4e6;border-radius:1rem;max-width:500px;margin:2.5rem auto 1.5rem auto;padding:2rem 1.4rem;box-shadow:0 1px 7px rgba(44,62,80,0.09);}
+    .calculator-title {font-size:1.12rem;color:var(--primary-color);font-weight:600;text-align:center;margin-bottom:0.7rem;}
+    .calculator-form label {font-weight:600;color:var(--dark-color);margin-top:0.7rem;display:block;}
+    .calculator-form select, .calculator-form input {
+      width:100%;padding:0.5rem;margin-top:0.25rem;margin-bottom:0.8rem;border:1px solid #ccc;border-radius:0.3rem;font-size:1rem;
+      font-family: var(--font-sans);
+    }
+    .calculator-form button {
+      background:var(--accent-color);color:#fff;padding:0.7rem 1rem;border:none;border-radius:0.3rem;
+      font-weight:700;font-size:1.05rem;width:100%;cursor:pointer;transition:background .23s;
+    }
+    .calculator-form button:hover {background:var(--dark-color);}
+    .calculator-result {margin-top:1.1rem;color:var(--primary-color);font-size:1.18rem;font-weight:600;text-align:center;}
+    /* PAȘI COLABORARE */
+    .how-section { background: #fff; margin-top: 2.7rem; border-radius: 1.1rem; box-shadow: 0 2px 14px rgba(44,62,80,0.08); max-width:950px; margin-left:auto; margin-right:auto; padding:2.1rem 1.2rem 1.1rem 1.2rem;}
+    .how-title { text-align:center; color:var(--accent-color); font-size:1.19rem; font-weight:600; margin-bottom:1.5rem;}
+    .how-steps { display: flex; justify-content: space-around; gap:1.2rem; flex-wrap:wrap;}
+    .step {
+      flex:1 1 170px; min-width:150px; background:var(--light-color); border-radius:0.7rem; box-shadow:0 1px 5px rgba(44,62,80,0.09);
+      padding:1rem 0.5rem 1.1rem 0.5rem; text-align:center; margin:0.3rem 0; transition:transform .2s;
+      display: flex; flex-direction: column; align-items: center; 
+    }
+    .step .icon { font-size:2rem; color:var(--accent-color); margin-bottom:0.5rem;}
+    .step .label { font-size:1.01rem; font-weight:600;}
+    .step .desc { font-size:0.94rem; color:#666; margin-top:0.3rem;}
+    .step:hover {transform:scale(1.04);}
+    /* TESTIMONIALE */
+    .testimonials-section {background:#f8f9fa;padding:2.5rem 1rem 2.3rem 1rem;margin-top:2.7rem;}
+    .testimonials-title {color:var(--primary-color);font-size:1.16rem;font-weight:700;text-align:center;margin-bottom:1.1rem;}
+    .testimonial-carousel {display:flex;overflow-x:auto;gap:1.4rem;scroll-snap-type:x mandatory;justify-content:center;}
+    .testimonial {
+      min-width:320px;max-width:370px;background:#fff;border-radius:0.7rem;box-shadow:0 2px 8px rgba(44,62,80,0.09);
+      padding:1.3rem;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:center;
+      transition:box-shadow .2s;
+    }
+    .testimonial .stars {color:goldenrod;font-size:1.13rem;margin-bottom:0.2rem;}
+    .testimonial .text {font-size:1.01rem;margin-bottom:0.7rem;}
+    .testimonial .client {font-weight:600;color:var(--accent-color);}
+    .testimonial .client-role {font-size:0.92rem;color:#777;}
+    .testimonial:hover {box-shadow:0 5px 26px rgba(44,62,80,0.19);}
+    .whatsapp-float {
+      position:fixed;bottom:23px;left:25px;z-index:210;display:flex;align-items:center;
+      background: #25d366;color:#fff;font-weight:700;border-radius:2rem;padding:0.7rem 1.5rem;box-shadow:0 2px 8px rgba(44,62,80,0.13);
+      font-size:1.08rem;text-decoration:none;gap:0.7rem;transition:background .25s;
+      animation:bounceIn 0.7s;
+    }
+    .whatsapp-float:hover {background:#128c7e;}
+    #to-top {
+      position: fixed; bottom: 28px; right: 32px;
+      background: var(--accent-color); color: white; border: none; border-radius: 50%;
+      width: 48px; height: 48px; font-size: 1.6rem; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(44,62,80,0.13); display: none;
+      align-items: center; justify-content: center; z-index: 200; transition: background 0.2s;
+    }
+    #to-top:hover { background: var(--dark-color);}
+    footer {
+      background: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 1.4rem 1rem 0.7rem 1rem;
+      margin-top: 2rem;
+    }
+    .footer-contact {
+      font-size: 1rem;
+      margin-top: 0.7rem;
+      color: #f1c596;
+    }
+    @media (max-width:1000px){
+      nav.main-nav { flex-direction: column; align-items: stretch; padding: 0.7rem 0.7rem; }
+      .nav-left { justify-content: flex-start; margin-bottom: 0.5rem; }
+      nav.main-nav form { margin-left: 0; }
+      .logo-nav img { width: 100px;}
+      .services-grid, .how-steps{flex-direction:column;align-items:center;}
+    }
+    @media (max-width: 700px) {
+      .hero-servicii { padding: 2.2rem 0.5rem 1.3rem 0.5rem; min-height:150px;}
+      .services-section,.how-section{padding:1.1rem 0.3rem;}
+      .service-card {max-width:98%;}
+      .calculator-section{padding:1.2rem 0.3rem;}
+      .logo-nav img { width: 70px;}
+      nav.main-nav ul { flex-wrap: wrap; gap: 0.1rem; }
+      nav.main-nav a { font-size: 0.97rem; padding: 0.45rem 0.5rem;}
+    }
+    @keyframes fadeInDown { from {opacity:0;transform:translateY(-30px);} to {opacity:1;transform:none;} }
+    @keyframes bounceIn {from{transform:scale(.7);}to{transform:scale(1);}}
+  </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-left">
+      <div class="logo-nav">
+        <a href="index.html">
+          <img src="img/logo.png" alt="Lucrări din Metal logo">
+        </a>
+      </div>
+      <ul>
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="servicii.html">Servicii</a></li>
+        <li><a href="poze.html">Galerie</a></li>
+        <li><a href="despre.html">Despre Noi</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </div>
+    <form onsubmit="event.preventDefault(); location.href='#services-list';">
+      <input type="search" id="service-search" placeholder="Caută serviciu...">
+      <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+  </nav>
+  <section class="hero-servicii">
+    <h1><i class="fas fa-tools"></i> Serviciile Noastre</h1>
+    <div class="desc">Toate serviciile dintr-un singur loc – de la consultanță și proiectare, până la execuție, montaj și finisaj premium. Solicitați o ofertă personalizată sau calculați un preț orientativ online.</div>
+    <a href="#calculator" class="cta-btn"><i class="fas fa-calculator"></i> Calculator preț rapid</a>
+  </section>
+  <section class="services-section" id="services-list">
+    <div class="services-title"><i class="fas fa-layer-group"></i> Ce servicii oferim</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-cut"></i></div>
+        <div class="title">Tăiere Laser & Plasma</div>
+        <div class="desc">Tăiere precisă a tablei și profilelor, orice formă, orice grosime.</div>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-ruler-combined"></i></div>
+        <div class="title">Îndoire Profile</div>
+        <div class="desc">Indoire profesională a profilelor, barelor și tablelor metalice.</div>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-burn"></i></div>
+        <div class="title">Sudură profesională</div>
+        <div class="desc">MIG/MAG, TIG, MMA pentru îmbinări rezistente, durabile și estetice.</div>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-paint-roller"></i></div>
+        <div class="title">Vopsire și Finisaje</div>
+        <div class="desc">Vopsire profesională, finisaj anti-coroziune, paletar RAL complet.</div>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-brush"></i></div>
+        <div class="title">Șlefuire & Pregătire</div>
+        <div class="desc">Șlefuire, sablare, curățare și pregătire pentru vopsire sau montaj.</div>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-cubes"></i></div>
+        <div class="title">Proiectare 3D</div>
+        <div class="desc">Modelare 3D, consultanță și simulare pentru orice proiect metalic.</div>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-tools"></i></div>
+        <div class="title">Montaj la cheie</div>
+        <div class="desc">Livrare, transport și montaj direct la locația clientului.</div>
+      </div>
+    </div>
+  </section>
+  <!-- CALCULATOR PRET -->
+  <section class="calculator-section" id="calculator">
+    <div class="calculator-title"><i class="fas fa-calculator"></i> Calculează-ți prețul orientativ</div>
+    <form class="calculator-form" onsubmit="event.preventDefault(); calculeazaPret();">
+      <label for="tip">Tip serviciu:</label>
+      <select id="tip" required>
+        <option value="">Alege...</option>
+        <option value="gard">Gard metalic</option>
+        <option value="poarta">Poartă metalică</option>
+        <option value="balustrada">Balustradă</option>
+        <option value="structura">Structură industrială</option>
+        <option value="personalizat">Altele (personalizat)</option>
+      </select>
+      <label for="lungime">Lungime (m):</label>
+      <input type="number" min="1" max="100" id="lungime" required>
+      <label for="inaltime">Înălțime (m):</label>
+      <input type="number" min="0.5" max="5" step="0.1" id="inaltime" required>
+      <label for="finisaj">Finisaj:</label>
+      <select id="finisaj" required>
+        <option value="">Alege...</option>
+        <option value="standard">Standard</option>
+        <option value="premium">Premium (vopsire + protecție)</option>
+      </select>
+      <button type="submit">Vezi preț estimat</button>
+      <div class="calculator-result" id="calc-result"></div>
+    </form>
+  </section>
+  <!-- PAȘI COLABORARE -->
+  <section class="how-section">
+    <div class="how-title"><i class="fas fa-route"></i> Pașii colaborării cu noi</div>
+    <div class="how-steps">
+      <div class="step"><span class="icon"><i class="fas fa-phone-volume"></i></span><span class="label">Consultanță</span><span class="desc">Discutăm gratuit proiectul tău și alegem împreună soluția optimă.</span></div>
+      <div class="step"><span class="icon"><i class="fas fa-drafting-compass"></i></span><span class="label">Schiță/Ofertă</span><span class="desc">Primești rapid ofertă și simulare grafică.</span></div>
+      <div class="step"><span class="icon"><i class="fas fa-cogs"></i></span><span class="label">Execuție</span><span class="desc">Realizăm produsul la standarde premium.</span></div>
+      <div class="step"><span class="icon"><i class="fas fa-truck"></i></span><span class="label">Livrare/Montaj</span><span class="desc">Asigurăm transport și montaj profesional oriunde în Moldova.</span></div>
+    </div>
+  </section>
+  <!-- TESTIMONIALE (preview) -->
+  <section class="testimonials-section">
+    <div class="testimonials-title"><i class="fas fa-star"></i> Ce spun clienții despre noi</div>
+    <div class="testimonial-carousel">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="text">“Execuție rapidă și calitate foarte bună! Recomand cu încredere!”</div>
+        <div class="client">Oleg R.</div>
+        <div class="client-role">Proprietar, Pensiune</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="text">“Totul a mers ușor, de la ofertă până la montaj. Vă mulțumesc!”</div>
+        <div class="client">Diana S.</div>
+        <div class="client-role">Arhitect</div>
+      </div>
+    </div>
+  </section>
+  <a href="https://wa.me/37379026406" class="whatsapp-float" target="_blank" title="Scrie pe WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp rapid</a>
+  <a href="https://t.me/ionburuiana" class="whatsapp-float" target="_blank" style="bottom:80px;background:#0088cc;" title="Chat pe Telegram"><i class="fab fa-telegram"></i> Telegram</a>
+  <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'});" title="Sus"><i class="fas fa-chevron-up"></i></button>
+  <footer>
+    <p>&copy; 2025 Lucrări din Metal. Toate drepturile rezervate.</p>
+    <div class="footer-contact">
+      <i class="fas fa-phone-alt"></i> +373 790 26 406 &nbsp; | &nbsp;
+      <i class="fas fa-envelope"></i> Ion.Buruiana@gmail.com &nbsp; | &nbsp;
+      <i class="fas fa-map-marker-alt"></i>  Str. Alexandru cel Bun, Călărași, Republica Moldova
+    </div>
+  </footer>
+  <script>
+    // Buton "Sus" vizibil doar la scroll
+    window.addEventListener('scroll',function(){
+      document.getElementById('to-top').style.display = window.scrollY > 350 ? 'flex' : 'none';
+    });
+
+    function calculeazaPret() {
+      // Tarife exemplu, adaptabile după ofertă reală!
+      const baza = {gard: 80, poarta: 200, balustrada: 100, structura: 150, personalizat: 120};
+      const tip = document.getElementById('tip').value;
+      const l = parseFloat(document.getElementById('lungime').value);
+      const h = parseFloat(document.getElementById('inaltime').value);
+      const f = document.getElementById('finisaj').value;
+      if (!tip || !l || !h || !f) {document.getElementById('calc-result').textContent = "Completează toți pașii!"; return;}
+      let pret = baza[tip] * l * h;
+      if (f === "premium") pret *= 1.27;
+      document.getElementById('calc-result').textContent = `Preț estimat: ${pret.toFixed(0)} EUR (TVA și montaj incluse)`;
+    }
+  </script>
+</body>
+</html>

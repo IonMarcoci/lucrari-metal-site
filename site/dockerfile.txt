@@ -1,0 +1,3 @@
+powerbank
+creaza 3 constructori cu logica si un destructor. informatia despre articole le pastrati intr-un fisier si le cititi intr-un array sau un vector.
+minim 5 metode cu logica 

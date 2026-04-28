@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prelucrarea Metalului - Lucrari din metal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #444;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            margin: 0 0.5rem;
+        }
+        nav a:hover {
+            background-color: #555;
+        }
+        section {
+            padding: 2rem;
+        }
+        .services, .about, .contact, .gallery {
+            background-color: #f4f4f4;
+            margin: 1rem 0;
+            padding: 1rem;
+        }
+        .gallery-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .gallery-images img {
+            max-width: 300px;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #333;
+            color: white;
+            margin-top: 2rem;
+        }
+        #fileInput {
+            display: block;
+            margin: 1rem auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Lucrari din metal</h1>
+        <p>Prelucrare de metal la cele mai înalte standarde</p>
+    </header>
+    <nav>
+        <a href="#services">Servicii</a>
+        <a href="#about">Despre Noi</a>
+        <a href="#contact">Contact</a>
+        <a href="#poze">Poze</a>
+    </nav>
+    <section id="services" class="services">
+        <h2>Servicii</h2>
+        <p>Oferim o gamă variată de servicii: tăiere, sudură, șlefuire și personalizare a pieselor metalice.</p>
+    </section>
+    <section id="about" class="about">
+        <h2>Despre Noi</h2>
+        <p>Cu o experiență de peste 20 de ani, si multi clienti multumiti, chiar si de peste hotare oferim soluții personalizate pentru clienți din toate industriile.</p>
+    </section>
+    <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <p>Telefon: +373 790 26 406</p>
+        <p>Email: Ion.Buruiana@gmail.com</p>
+        <p>Adresă: Alexandru cel Bun, Calarasi 
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d359587.9140113497!2d28.31244228877661!3d47.14273532018287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40cbbb5ed0a83539%3A0x4cf4f817461011!2sPorti%20metalice!5e1!3m2!1sen!2s!4v1733661952800!5m2!1sen!2s" width="200" height="150" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></p>
+    </section>
+    <section id="poze" class="gallery">
+        <h2>Galerie Foto</h2>
+        <input type="file" id="fileInput" accept="image/*" multiple>
+        <div class="gallery-images">
+            <!-- Poze inițiale (dacă vrei) -->
+            <img src="poze/porti1.jpg" alt="Poartă metalică model 1">
+            <img src="poze/porti2.jpg" alt="Poartă metalică model 2">
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2024 Lucrari din metal. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const gallery = document.querySelector('.gallery-images');
+
+        fileInput.addEventListener('change', function () {
+            const files = Array.from(this.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = "Imagine încărcată";
+                    gallery.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        });
+    </script>
+</body>
+</html>

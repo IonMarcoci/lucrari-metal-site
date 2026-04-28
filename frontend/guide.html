@@ -1,0 +1,323 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghid de Utilizare - Lucrări din Metal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    h1 { color: #2c3e50; margin-bottom: 1rem; font-size: 2rem; }
+    h2 { color: #e67e22; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #e67e22; padding-bottom: 0.5rem; }
+    h3 { color: #2c3e50; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .section {
+      background: #f9f9f9;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      border-left: 4px solid #e67e22;
+      border-radius: 0.5rem;
+    }
+    .step {
+      background: #ecf0f1;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 0.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+    .step-number {
+      background: #e67e22;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    code {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.3rem;
+      font-family: 'Courier New', monospace;
+    }
+    .code-block {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .link-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 0.8rem;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .link-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+    .link-card .icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+    .status {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      margin: 0.5rem 0;
+    }
+    .status.active { background: #d5f4e6; color: #27ae60; }
+    .status.pending { background: #fef5e7; color: #f39c12; }
+    .status.error { background: #fadbd8; color: #c0392b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.8rem;
+      border-bottom: 1px solid #ddd;
+    }
+    th { background: #ecf0f1; font-weight: 600; }
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📖 Ghid de Utilizare - Lucrări din Metal</h1>
+    
+    <div class="section">
+      <h3>✅ Status Server</h3>
+      <p><span class="status active">✅ Backend ACTIV</span> pe <code>localhost:3000</code></p>
+      <p>Baza de date: <strong>SQLite</strong> (clients_data.db)</p>
+    </div>
+
+    <h2>🚀 Acces Rapid</h2>
+    <div class="links">
+      <a class="link-card" href="http://localhost:3000" target="_blank">
+        <span class="icon">🌐</span>
+        Site Public
+      </a>
+      <a class="link-card" href="http://localhost:3000/admin.html" target="_blank">
+        <span class="icon">📊</span>
+        Admin Dashboard
+      </a>
+      <a class="link-card" href="http://localhost:3000/contact.html" target="_blank">
+        <span class="icon">📧</span>
+        Formular Contact
+      </a>
+    </div>
+
+    <h2>🏗️ Structura Proiectului</h2>
+    <div class="section">
+      <p><strong>Frontend:</strong> <code>D:\site\frontend\</code></p>
+      <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+        <li>HTML pagini (index, contact, blog, etc.)</li>
+        <li>Imagini în folder <code>img/</code></li>
+        <li>Admin dashboard</li>
+      </ul>
+      
+      <p style="margin-top: 1rem;"><strong>Backend:</strong> <code>D:\site\backend\</code></p>
+      <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+        <li>Express.js server</li>
+        <li>SQLite database</li>
+        <li>API endpoints</li>
+      </ul>
+    </div>
+
+    <h2>📝 Cum Funcționează Contactele</h2>
+    <div class="step">
+      <div class="step-number">1</div>
+      <div>
+        <strong>Client completează formularul</strong><br>
+        Pe pagina <code>/contact.html</code>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <div>
+        <strong>Datele sunt trimise la backend</strong><br>
+        POST request la <code>http://localhost:3000/api/contact</code>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <div>
+        <strong>Backend salvează în baza de date</strong><br>
+        Mesajul se stochează în tabela <code>contacts</code>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <div>
+        <strong>Admin vede mesajul în dashboard</strong><br>
+        Pe pagina <code>/admin.html</code>
+      </div>
+    </div>
+
+    <h2>🔌 API Disponibile</h2>
+    
+    <h3>📧 POST /api/contact</h3>
+    <p>Trimite un mesaj de contact</p>
+    <div class="code-block">
+curl -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nume": "Ion Popescu",
+    "email": "ion@example.com",
+    "telefon": "+373 790 26406",
+    "mesaj": "Vreau un gard metalic"
+  }'
+    </div>
+
+    <h3>💼 POST /api/oferta</h3>
+    <p>Cere o ofertă pentru un serviciu</p>
+    <div class="code-block">
+curl -X POST http://localhost:3000/api/oferta \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nume": "Ana Mihai",
+    "email": "ana@example.com",
+    "telefon": "+373 789 123",
+    "tip_serviciu": "Gard metalic",
+    "descriere": "Cu lamele orizontale"
+  }'
+    </div>
+
+    <h3>📧 POST /api/newsletter</h3>
+    <p>Abonează un email la newsletter</p>
+    <div class="code-block">
+curl -X POST http://localhost:3000/api/newsletter \
+  -H "Content-Type: application/json" \
+  -d '{"email": "client@example.com"}'
+    </div>
+
+    <h3>👁️ GET /api/admin/contacts</h3>
+    <p>Obține toate mesajele de contact (pentru admin)</p>
+    <div class="code-block">
+curl http://localhost:3000/api/admin/contacts
+    </div>
+
+    <h3>👁️ GET /api/admin/oferte</h3>
+    <p>Obține toate cererile de ofertă</p>
+    <div class="code-block">
+curl http://localhost:3000/api/admin/oferte
+    </div>
+
+    <h2>💾 Baza de Date</h2>
+    <p>Datele sunt stocate în <code>D:\site\backend\clients_data.db</code></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tabel</th>
+          <th>Descriere</th>
+          <th>Coloane</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>contacts</strong></td>
+          <td>Mesaje din formular de contact</td>
+          <td>id, nume, email, telefon, mesaj, data_creare</td>
+        </tr>
+        <tr>
+          <td><strong>oferte</strong></td>
+          <td>Cereri de ofertă</td>
+          <td>id, nume, email, telefon, tip_serviciu, descriere, data_creare</td>
+        </tr>
+        <tr>
+          <td><strong>newsletter</strong></td>
+          <td>Abonați newsletter</td>
+          <td>id, email, data_inscrierii</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>🔧 Comenzi Utile</h2>
+    <div class="section">
+      <h3>Pornire Backend</h3>
+      <div class="code-block">cd D:\site\backend
+npm start</div>
+
+      <h3>Stop Backend</h3>
+      <p>Apasă <strong>Ctrl + C</strong> în terminal</p>
+
+      <h3>Reinstalare Dependencies</h3>
+      <div class="code-block">cd D:\site\backend
+npm install</div>
+
+      <h3>Resetare Bază de Date</h3>
+      <div class="code-block">cd D:\site\backend
+del clients_data.db</div>
+      <p>(<strong>Atenție:</strong> va șterge toate datele!)</p>
+    </div>
+
+    <h2>❓ Întrebări Frecvente</h2>
+    <div class="section">
+      <h3>❌ "Eroare de conexiune" la submit formular</h3>
+      <p>Asigură-te că backend-ul rulează! Rulează <code>npm start</code> în folder-ul backend.</p>
+
+      <h3>❌ "Port 3000 este deja în folosință"</h3>
+      <p>Alt proces folosește portul. Fie schimbă portul în <code>server.js</code>, fie oprește procesul cu:</p>
+      <div class="code-block">netstat -ano | findstr :3000</div>
+
+      <h3>❓ Unde sunt fișierele HTML?</h3>
+      <p>Sunt în <code>D:\site\frontend\</code> și sunt servite de backend pe <code>http://localhost:3000</code></p>
+
+      <h3>❓ Cum adaug paginile noi?</h3>
+      <p>1. Creează fișierul HTML în <code>D:\site\frontend\</code><br>
+         2. Accesează-l via <code>http://localhost:3000/filename.html</code></p>
+    </div>
+
+    <h2>📚 Resurse</h2>
+    <div class="section">
+      <p><strong>Backend:</strong> Express.js, Node.js, SQLite3</p>
+      <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript pur</p>
+      <p><strong>Git:</strong> Fișierele sunt în <code>D:\site\</code></p>
+      <p><strong>Port Default:</strong> 3000</p>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Lucrări din Metal - Backend & Frontend Setup</p>
+      <p>Creat cu ❤️ de GitHub Copilot</p>
+    </footer>
+  </div>
+</body>
+</html>
+

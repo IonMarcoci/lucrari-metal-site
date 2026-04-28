@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucrări din Metal - Proiecte premium, execuție impecabilă</title>
+  <meta name="description" content="Producție și montaj profesional de garduri, porți, structuri metalice. Portofoliu real, prețuri transparente, consultanță gratuită. Solicită ofertă acum!">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --accent-color: #e67e22;
+      --light-color: #ecf0f1;
+      --dark-color: #34495e;
+      --font-sans: 'Poppins', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth;}
+    body {
+      font-family: var(--font-sans);
+      background: var(--light-color);
+      color: var(--dark-color);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    nav.main-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-color);
+      padding: 0.7rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(44,62,80,0.06);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .logo-nav {
+      display: flex;
+      align-items: center;
+    }
+    .logo-nav img {
+      width: 140px;
+      height: auto;
+      display: block;
+    }
+    nav.main-nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0.3rem;
+      margin-left: 0;
+      padding-left: 0;
+    }
+    nav.main-nav li + li { margin-left: 0.1rem; }
+    nav.main-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.3s;
+      position: relative;
+      padding: 0.5rem 0.7rem;
+      display: inline-block;
+    }
+    nav.main-nav a::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: width 0.3s;
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+    }
+    nav.main-nav a:hover { color: var(--accent-color);}
+    nav.main-nav a:hover::after { width: 100%; }
+    nav.main-nav form {
+      display: flex;
+      margin-left: 1rem;
+    }
+    nav.main-nav input[type="search"] {
+      padding: 0.4rem 0.7rem;
+      border: none;
+      border-radius: 0.25rem 0 0 0.25rem;
+      outline: none;
+      font-size: 1rem;
+    }
+    nav.main-nav button[type="submit"] {
+      padding: 0.4rem 0.9rem;
+      border: none;
+      background: var(--accent-color);
+      color: white;
+      border-radius: 0 0.25rem 0.25rem 0;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    nav.main-nav button[type="submit"]:hover { background: var(--dark-color); }
+    @media (max-width: 1000px){
+      nav.main-nav { flex-direction: column; align-items: stretch; padding: 0.7rem 0.7rem; }
+      .nav-left { justify-content: flex-start; margin-bottom: 0.5rem; }
+      nav.main-nav form { margin-left: 0; }
+      .logo-nav img { width: 100px;}
+    }
+    @media (max-width: 700px) {
+      .logo-nav img { width: 70px;}
+      nav.main-nav ul { flex-wrap: wrap; gap: 0.1rem; }
+      nav.main-nav a { font-size: 0.97rem; padding: 0.45rem 0.5rem;}
+    }
+
+    .hero {
+      background: linear-gradient(rgba(44,62,80,0.6),rgba(44,62,80,0.38)), url('img/hero-servicii.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem 2.2rem 2rem; /* SCĂZUT padding-bottom aici */
+      position: relative;
+      min-height: 410px;
+      display: flex; flex-direction: column; justify-content: center;
+      animation: fadeInDown 1.2s;
+    }
+    .hero .main-title { font-size: 2.6rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 1.2rem;}
+    .hero .hero-desc { font-size: 1.16rem; margin-bottom: 2.1rem; color: #ffe3c7; font-weight: 400;}
+    .hero .cta-btn {
+      background: var(--accent-color); color: white; font-weight: 700; border-radius: 2rem;
+      font-size: 1.16rem; padding: 0.9rem 2.2rem; text-decoration: none;
+      transition: background 0.3s; box-shadow: 0 2px 18px rgba(230,126,34,0.13);
+      display: inline-block; margin-top: 0.4rem;
+    }
+    .hero .cta-btn:hover { background: #b65c11;}
+    .how-section { 
+      background: #fff; 
+      margin-top: 0; /* eliminat margin negativ */
+      border-radius: 1.3rem; 
+      box-shadow: 0 2px 14px rgba(44,62,80,0.10); 
+      max-width:1100px; 
+      margin-left:auto; 
+      margin-right:auto; 
+      padding:2.5rem 1.5rem 1.5rem 1.5rem;
+    }
+    .how-title { text-align:center; color:var(--accent-color); font-size:1.35rem; font-weight:600; margin-bottom:1.7rem;}
+    .how-steps { display: flex; justify-content: space-around; gap:1.2rem; flex-wrap:wrap;}
+    .step {
+      flex:1 1 190px; min-width:170px; background:var(--light-color); border-radius:0.7rem; box-shadow:0 1px 5px rgba(44,62,80,0.09);
+      padding:1.1rem 0.7rem 1.2rem 0.7rem; text-align:center; margin:0.3rem 0; transition:transform .2s;
+      display: flex; flex-direction: column; align-items: center; 
+    }
+    .step .icon { font-size:2.3rem; color:var(--accent-color); margin-bottom:0.6rem;}
+    .step .label { font-size:1.09rem; font-weight:600;}
+    .step .desc { font-size:0.98rem; color:#666; margin-top:0.4rem;}
+    .step:hover {transform:scale(1.035);}
+    .why-section {max-width: 1000px; margin:2.8rem auto 2rem auto; padding:1.5rem; background:#fff4e6; border-radius:1rem;}
+    .why-title {font-size:1.28rem;color:var(--primary-color);font-weight:600;text-align:center;margin-bottom:0.9rem;}
+    .why-list {display:flex;gap:1.3rem;justify-content:center;flex-wrap:wrap;}
+    .why-item {flex:1 1 180px;min-width:170px;display:flex;align-items:center;gap:0.7rem;font-size:1.04rem;font-weight:500;}
+    .why-item .icon {font-size:1.5rem;color:var(--accent-color);}
+    .portfolio-section {max-width:1100px;margin:2.6rem auto 2rem auto;}
+    .portfolio-title {font-size:1.22rem;color:var(--primary-color);font-weight:700;text-align:center;margin-bottom:0.7rem;}
+    .portfolio-list {display:flex;gap:1.1rem;flex-wrap:wrap;justify-content:center;}
+    .portfolio-card {
+      background:#fff;border-radius:0.9rem;box-shadow:0 2px 10px rgba(44,62,80,0.09);
+      padding:1.1rem 1rem 0.8rem 1rem;max-width:220px;text-align:center;transition:transform .2s;
+      cursor:pointer; position:relative;overflow:hidden;
+    }
+    .portfolio-card img {width:100%;border-radius:0.5rem;box-shadow:0 1px 6px rgba(44,62,80,0.11);}
+    .portfolio-card .title {font-weight:600;color:var(--accent-color);margin:0.4rem 0 0.3rem 0;}
+    .portfolio-card .desc {font-size:0.98rem;min-height:38px;}
+    .portfolio-card:hover {transform:scale(1.045);}
+    .portfolio-more {display:block;text-align:center;margin-top:1.1rem;}
+    .portfolio-more a {
+      color:var(--accent-color);text-decoration:none;font-weight:600;font-size:1.05rem;border:1px solid var(--accent-color);
+      padding:0.55rem 1.1rem;border-radius:0.5rem;transition:background .3s,color .3s;
+    }
+    .portfolio-more a:hover {background:var(--accent-color);color:#fff;}
+    .testimonials-section {background:#f8f9fa;padding:2.5rem 1rem 2.3rem 1rem;margin-top:2.7rem;}
+    .testimonials-title {color:var(--primary-color);font-size:1.22rem;font-weight:700;text-align:center;margin-bottom:1.1rem;}
+    .testimonial-carousel {display:flex;overflow-x:auto;gap:1.4rem;scroll-snap-type:x mandatory;justify-content:center;}
+    .testimonial {
+      min-width:320px;max-width:370px;background:#fff;border-radius:0.7rem;box-shadow:0 2px 8px rgba(44,62,80,0.09);
+      padding:1.3rem;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:center;
+      transition:box-shadow .2s;
+    }
+    .testimonial .stars {color:goldenrod;font-size:1.13rem;margin-bottom:0.2rem;}
+    .testimonial .text {font-size:1.01rem;margin-bottom:0.7rem;}
+    .testimonial .client {font-weight:600;color:var(--accent-color);}
+    .testimonial .client-role {font-size:0.92rem;color:#777;}
+    .testimonial:hover {box-shadow:0 5px 26px rgba(44,62,80,0.19);}
+    .blog-section {max-width:950px;margin:2.7rem auto 2rem auto;}
+    .blog-title {color:var(--primary-color);font-size:1.17rem;font-weight:700;text-align:center;margin-bottom:0.9rem;}
+    .blog-preview-list {display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+    .blog-preview-card {
+      background:#fff;border-radius:0.7rem;box-shadow:0 2px 8px rgba(44,62,80,0.09);
+      padding:1.1rem;max-width:265px;min-width:210px;transition:transform .17s;
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .blog-preview-card .blog-title-mini {color:var(--accent-color);font-weight:600;font-size:1.05rem;margin-bottom:0.33rem;}
+    .blog-preview-card .blog-excerpt {font-size:0.98rem;min-height:50px;}
+    .blog-preview-card .blog-link {margin-top:0.6rem;font-size:0.98rem;color:var(--primary-color);text-decoration:underline;}
+    .blog-preview-card:hover {transform:scale(1.03);}
+    .contact-banner {background:var(--accent-color);color:#fff;text-align:center;padding:2rem 1rem;}
+    .contact-banner h2 {font-size:1.3rem;font-weight:700;margin-bottom:0.6rem;}
+    .contact-banner .cta-btn {background:#fff;color:var(--accent-color);padding:0.8rem 2.2rem;font-size:1.15rem;border-radius:2rem;font-weight:700;text-decoration:none;transition:background .25s, color .25s;}
+    .contact-banner .cta-btn:hover {background:var(--dark-color);color:#fff;}
+    #to-top {
+      position: fixed; bottom: 28px; right: 32px;
+      background: var(--accent-color); color: white; border: none; border-radius: 50%;
+      width: 48px; height: 48px; font-size: 1.6rem; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(44,62,80,0.13); display: none;
+      align-items: center; justify-content: center; z-index: 200; transition: background 0.2s;
+    }
+    #to-top:hover { background: var(--dark-color);}
+    footer {
+      background: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 1.4rem 1rem 0.7rem 1rem;
+      margin-top: 2rem;
+    }
+    .footer-contact {
+      font-size: 1rem;
+      margin-top: 0.7rem;
+      color: #f1c596;
+    }
+    @keyframes fadeInDown { from {opacity:0;transform:translateY(-30px);} to {opacity:1;transform:none;} }
+  </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-left">
+      <div class="logo-nav">
+        <a href="index.html">
+          <img src="img/logo.png" alt="Lucrări din Metal logo">
+        </a>
+      </div>
+      <ul>
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="servicii.html">Servicii</a></li>
+        <li><a href="poze.html">Galerie</a></li>
+        <li><a href="despre.html">Despre Noi</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </div>
+    <form onsubmit="event.preventDefault(); location.href='servicii.html#services';">
+      <input type="search" id="service-search" placeholder="Caută serviciu...">
+      <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+  </nav>
+  <!-- HERO / SLIDER -->
+  <section class="hero">
+    <div class="main-title">Lucrări din Metal – Calitate, Inovație, Siguranță</div>
+    <div class="hero-desc">
+      Garduri și porți metalice, structuri industriale și decorațiuni realizate la comandă, cu atenție la fiecare detaliu. Consultanță gratuită, execuție rapidă, garanție reală.
+    </div>
+    <a href="contact.html" class="cta-btn"><i class="fas fa-paper-plane"></i> Solicită ofertă rapidă</a>
+  </section>
+  <!-- PAȘI COLABORARE -->
+  <section class="how-section">
+    <div class="how-title"><i class="fas fa-route"></i> Cum decurge colaborarea</div>
+    <div class="how-steps">
+      <div class="step"><span class="icon"><i class="fas fa-phone-volume"></i></span><span class="label">Consultanță</span><span class="desc">Discutăm ideile tale, stabilim necesarul și bugetul.</span></div>
+      <div class="step"><span class="icon"><i class="fas fa-drafting-compass"></i></span><span class="label">Proiectare</span><span class="desc">Primești schițe și simulări înainte de execuție.</span></div>
+      <div class="step"><span class="icon"><i class="fas fa-cogs"></i></span><span class="label">Execuție</span><span class="desc">Folosim utilaje moderne, materiale de top și meșteri cu experiență.</span></div>
+      <div class="step"><span class="icon"><i class="fas fa-truck"></i></span><span class="label">Montaj</span><span class="desc">Montaj rapid, curat, direct la tine acasă sau la firmă.</span></div>
+      <div class="step"><span class="icon"><i class="fas fa-certificate"></i></span><span class="label">Garanție</span><span class="desc">Ai siguranța lucrării și suport tehnic oricând ai nevoie.</span></div>
+    </div>
+  </section>
+  <!-- AVANTAJE -->
+  <section class="why-section">
+    <div class="why-title"><i class="fas fa-check-circle"></i> De ce să alegi Lucrări din Metal?</div>
+    <div class="why-list">
+      <div class="why-item"><span class="icon"><i class="fas fa-user-shield"></i></span> Experiență de peste 20 ani</div>
+      <div class="why-item"><span class="icon"><i class="fas fa-award"></i></span> Garanție reală & consultanță inclusă</div>
+      <div class="why-item"><span class="icon"><i class="fas fa-hammer"></i></span> Execuție rapidă & curată</div>
+      <div class="why-item"><span class="icon"><i class="fas fa-seedling"></i></span> Materiale premium</div>
+      <div class="why-item"><span class="icon"><i class="fas fa-user-friends"></i></span> 800+ clienți mulțumiți</div>
+      <div class="why-item"><span class="icon"><i class="fas fa-thumbs-up"></i></span> Montaj inclus, la cheie</div>
+    </div>
+  </section>
+  <!-- PORTOFOLIU PREVIEW -->
+  <section class="portfolio-section">
+    <div class="portfolio-title"><i class="fas fa-images"></i> Portofoliu – Lucrări recente</div>
+    <div class="portfolio-list">
+      <div class="portfolio-card" onclick="location.href='poze.html#Model13'">
+        <img src="img/13.png" alt="Model 13">
+        <div class="title">Model 13</div>
+        <div class="desc">Gard modern cu lamele orizontale</div>
+      </div>
+      <div class="portfolio-card" onclick="location.href='poze.html#Model14'">
+        <img src="img/14.png" alt="Model 14">
+        <div class="title">Model 14</div>
+        <div class="desc">Poartă arcuită ornamentală</div>
+      </div>
+      <div class="portfolio-card" onclick="location.href='poze.html#Model9'">
+        <img src="img/9.png" alt="Model 9">
+        <div class="title">Model 9</div>
+        <div class="desc">Gard metalic simplu pe soclu de piatră</div>
+      </div>
+      <div class="portfolio-card" onclick="location.href='poze.html#Model10'">
+        <img src="img/10.png" alt="Model 10">
+        <div class="title">Model 10</div>
+        <div class="desc">Poartă din fier forjat cu detalii florale</div>
+      </div>
+    </div>
+    <div class="portfolio-more"><a href="poze.html">Vezi galeria completă <i class="fas fa-arrow-right"></i></a></div>
+  </section>
+  <!-- TESTIMONIALE -->
+  <section class="testimonials-section">
+    <div class="testimonials-title"><i class="fas fa-star"></i> Păreri de la clienți reali</div>
+    <div class="testimonial-carousel">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="text">“Execuție perfectă, promptitudine și comunicare la superlativ. Recomand cu încredere!”</div>
+        <div class="client">Andrei M.</div>
+        <div class="client-role">Client rezidențial, Chișinău</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="text">“Poarta a ieșit exact ca în simulare, montaj rapid și fără probleme. O echipă serioasă!”</div>
+        <div class="client">Valeria P.</div>
+        <div class="client-role">Manager, Eco Parc SRL</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="text">“Ne-au ajutat cu proiectul de la idee până la execuție finală. Mult peste așteptări.”</div>
+        <div class="client">Mihai B.</div>
+        <div class="client-role">Proprietar, Casă la țară</div>
+      </div>
+    </div>
+  </section>
+  <!-- BLOG PREVIEW -->
+  <section class="blog-section">
+    <div class="blog-title"><i class="fas fa-blog"></i> Ultimele articole de pe blog</div>
+    <div class="blog-preview-list">
+      <div class="blog-preview-card">
+        <div class="blog-title-mini">Cum alegi poarta potrivită pentru casa ta?</div>
+        <div class="blog-excerpt">Câteva criterii esențiale pentru alegerea modelului perfect: siguranță, stil, buget, durabilitate...</div>
+        <a href="blog.html#poarta-potrivita" class="blog-link">Citește mai mult</a>
+      </div>
+      <div class="blog-preview-card">
+        <div class="blog-title-mini">Beneficiile vopsirii profesionale</div>
+        <div class="blog-excerpt">Află de ce un finisaj premium nu înseamnă doar aspect, ci și protecție pe termen lung pentru lucrarea ta.</div>
+        <a href="blog.html#vopsire-profesionala" class="blog-link">Află detalii</a>
+      </div>
+      <div class="blog-preview-card">
+        <div class="blog-title-mini">De ce să alegi structuri metalice?</div>
+        <div class="blog-excerpt">Rezistență, versatilitate, montaj rapid – citește toate avantajele structurilor metalice moderne!</div>
+        <a href="blog.html#structuri-metalice" class="blog-link">Vezi articolul</a>
+      </div>
+    </div>
+    <div class="portfolio-more"><a href="blog.html">Vezi toate articolele <i class="fas fa-arrow-right"></i></a></div>
+  </section>
+  <!-- CONTACT BANNER CTA -->
+  <section class="contact-banner">
+    <h2><i class="fas fa-comments"></i> Întrebări sau vrei ofertă personalizată?</h2>
+    <a href="contact.html" class="cta-btn"><i class="fas fa-paper-plane"></i> Contactează-ne acum</a>
+  </section>
+   <a href="https://wa.me/37379026406" class="whatsapp-float" target="_blank" title="Scrie pe WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp rapid</a>
+   <a href="https://t.me/ionburuiana" class="whatsapp-float" target="_blank" style="bottom:80px;background:#0088cc;" title="Chat pe Telegram"><i class="fab fa-telegram"></i> Telegram</a>
+   <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'});" title="Sus"><i class="fas fa-chevron-up"></i></button>
+  <footer>
+    <p>&copy; 2025 Lucrări din Metal. Toate drepturile rezervate.</p>
+    <div class="footer-contact">
+      <i class="fas fa-phone-alt"></i> +373 790 26 406 &nbsp; | &nbsp;
+      <i class="fas fa-envelope"></i> Ion.Buruiana@gmail.com &nbsp; | &nbsp;
+      <i class="fas fa-map-marker-alt"></i>  Str. Alexandru cel Bun, Călărași, Republica Moldova
+    </div>
+  </footer>
+  <script>
+    // Buton "Sus" vizibil doar la scroll
+    window.addEventListener('scroll',function(){
+      document.getElementById('to-top').style.display = window.scrollY > 350 ? 'flex' : 'none';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Lucrări din Metal</title>
+  <meta name="description" content="Contactează-ne rapid: telefon, email, WhatsApp, formular sau vizitează atelierul nostru. Răspundem prompt oricărei cereri.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --accent-color: #e67e22;
+      --light-color: #ecf0f1;
+      --dark-color: #34495e;
+      --font-sans: 'Poppins', sans-serif;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --shadow-lg: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: none; } }
+
+    /* NAVBAR */
+    nav.main-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, var(--primary-color) 0%, #1a252f 100%);
+      padding: 0.9rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+      border-bottom: 3px solid var(--accent-color);
+    }
+    .nav-left { display: flex; align-items: center; gap: 0; }
+    .logo-nav { display: flex; align-items: center; transition: transform 0.3s; }
+    .logo-nav:hover { transform: scale(1.05); }
+    .logo-nav img { width: 140px; height: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+    nav.main-nav ul { display: flex; list-style: none; gap: 0.3rem; margin: 0; padding: 0; }
+    nav.main-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: all 0.3s;
+      position: relative;
+      padding: 0.5rem 0.7rem;
+      display: inline-block;
+    }
+    nav.main-nav a::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-color), #ff9500);
+      transition: width 0.3s;
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+    }
+    nav.main-nav a:hover { color: var(--accent-color); transform: translateY(-2px); }
+    nav.main-nav a:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, rgba(44,62,80,0.75), rgba(44,62,80,0.45)), url('img/hero-contact.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideDown 0.8s ease;
+    }
+    .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 0.8rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); animation: fadeInUp 1s ease 0.2s backwards; }
+    .hero .desc { font-size: 1.2rem; color: #ffe3c7; animation: fadeInUp 1s ease 0.4s backwards; }
+
+    /* MAIN CONTAINER */
+    .container { max-width: 1200px; margin: 3rem auto; padding: 0 1rem; flex: 1; }
+
+    /* CONTACT INFO CARDS */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .info-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border-left: 5px solid var(--accent-color);
+    }
+    .info-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .info-card .icon { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem; display: block; }
+    .info-card h3 { font-size: 1.3rem; color: var(--primary-color); margin-bottom: 0.8rem; }
+    .info-card p { color: #666; line-height: 1.8; margin-bottom: 0.8rem; }
+    .info-card a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .info-card a:hover { color: #ff9500; }
+
+    /* MAIN CONTENT GRID */
+    .contact-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      align-items: start;
+    }
+
+    /* FORM SECTION */
+    .form-section {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .form-section h2 { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+    .form-section h2 i { color: var(--accent-color); }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-weight: 600; color: var(--primary-color); margin-bottom: 0.6rem; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-btn {
+      background: linear-gradient(90deg, var(--accent-color), #ff9500);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(230,126,34,0.3);
+    }
+    .form-btn:hover {
+      background: linear-gradient(90deg, #ff9500, var(--accent-color));
+      box-shadow: 0 6px 16px rgba(230,126,34,0.4);
+      transform: translateY(-2px);
+    }
+    .form-message {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 0.6rem;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+    .form-message.success { background: #d5f4e6; color: #27ae60; border-left: 4px solid #27ae60; }
+    .form-message.error { background: #fadbd8; color: #c0392b; border-left: 4px solid #c0392b; }
+
+    /* MAP SECTION */
+    .map-section {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    .map-section h2 { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+    .map-section h2 i { color: var(--accent-color); }
+    .map-container {
+      width: 100%;
+      height: 350px;
+      border-radius: 0.8rem;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* SOCIAL SECTION */
+    .social-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      color: white;
+      text-align: center;
+      grid-column: 1 / -1;
+      box-shadow: var(--shadow-lg);
+    }
+    .social-section h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+    .social-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .social-link {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid white;
+      color: white;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .social-link:hover {
+      background: white;
+      color: #667eea;
+      transform: translateY(-5px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(90deg, var(--primary-color), #1a252f);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1.5rem 1rem;
+      margin-top: 3rem;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    footer p { margin-bottom: 0.5rem; }
+    .footer-contact { font-size: 1.02rem; margin-top: 1rem; color: #ffe3c7; line-height: 1.7; }
+    .footer-contact a { color: var(--accent-color); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+    .footer-contact a:hover { color: white; }
+
+    #to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 32px;
+      background: linear-gradient(135deg, var(--accent-color), #ff9500);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 52px;
+      height: 52px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(230,126,34,0.3);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      transition: all 0.3s;
+    }
+    #to-top:hover { background: linear-gradient(135deg, #ff9500, var(--accent-color)); box-shadow: 0 8px 25px rgba(230,126,34,0.5); transform: translateY(-5px); }
+
+    /* FLOATING BUTTONS */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 23px;
+      left: 25px;
+      z-index: 210;
+      display: flex;
+      align-items: center;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 2rem;
+      padding: 0.7rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      font-size: 1.08rem;
+      text-decoration: none;
+      gap: 0.7rem;
+      transition: all 0.3s;
+      animation: bounceIn 0.7s;
+    }
+    .whatsapp-float:hover { background: #128c7e; transform: translateX(5px); }
+    @keyframes bounceIn { from { transform: scale(.7); } to { transform: scale(1); } }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .contact-main { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav.main-nav { flex-direction: column; padding: 0.9rem; gap: 0.5rem; }
+      .logo-nav img { width: 100px; }
+      .hero { padding: 3rem 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .info-grid { grid-template-columns: 1fr; }
+      .container { margin: 2rem auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-left">
+      <div class="logo-nav">
+        <a href="index.html">
+          <img src="img/logo.png" alt="Lucrări din Metal logo">
+        </a>
+      </div>
+      <ul>
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="servicii.html">Servicii</a></li>
+        <li><a href="poze.html">Galerie</a></li>
+        <li><a href="despre.html">Despre Noi</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1><i class="fas fa-headset"></i> Contactează-ne</h1>
+    <div class="desc">Suntem aici pentru a răspunde la toate întrebările tale. Scrie, apelează sau trimite un mesaj rapid!</div>
+  </section>
+
+  <div class="container">
+    <!-- INFO CARDS -->
+    <div class="info-grid">
+      <div class="info-card">
+        <i class="fas fa-phone icon"></i>
+        <h3>Telefon</h3>
+        <p>Suna-ne direct și vorbim cu specialistul nostru:</p>
+        <a href="tel:+37379026406"><strong>+373 790 26 406</strong></a>
+        <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Luni - Duminică: 08:00 - 20:00</p>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-envelope icon"></i>
+        <h3>Email</h3>
+        <p>Trimite-ne detalii despre proiectul tău:</p>
+        <a href="mailto:Ion.Buruiana@gmail.com"><strong>Ion.Buruiana@gmail.com</strong></a>
+        <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Răspund în max 24 de ore</p>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-map-marker-alt icon"></i>
+        <h3>Locație</h3>
+        <p>Vizitează atelierul nostru:</p>
+        <p><strong>Str. Alexandru cel Bun<br>Călărași, Republica Moldova</strong></p>
+        <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">GPS disponibil pe hartă</p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="contact-main">
+      <!-- FORM -->
+      <div class="form-section">
+        <h2><i class="fas fa-paper-plane"></i> Trimite un mesaj</h2>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="nume">Nume Prenume *</label>
+            <input type="text" id="nume" name="nume" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="telefon">Telefon *</label>
+            <input type="tel" id="telefon" name="telefon" required>
+          </div>
+          <div class="form-group">
+            <label for="mesaj">Mesaj *</label>
+            <textarea id="mesaj" name="mesaj" required></textarea>
+          </div>
+          <button type="submit" class="form-btn"><i class="fas fa-send"></i> Trimite mesajul</button>
+          <div class="form-message" id="formMessage"></div>
+        </form>
+      </div>
+
+      <!-- MAP -->
+      <div class="map-section">
+        <h2><i class="fas fa-map"></i> Localizare</h2>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d359587.9140113497!2d28.31244228877661!3d47.14273532018287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40cbbb5ed0a83539%3A0x4cf4f817461011!2sPorti%20metalice!5e1!3m2!1sen!2s!4v1733661952800!5m2!1sen!2s" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOCIAL SECTION -->
+    <div class="social-section">
+      <h2><i class="fas fa-share-alt"></i> Conectează-te cu noi</h2>
+      <div class="social-links">
+        <a href="https://wa.me/37379026406" target="_blank" title="WhatsApp" class="social-link">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://t.me/ionburuiana" target="_blank" title="Telegram" class="social-link">
+          <i class="fab fa-telegram"></i>
+        </a>
+        <a href="mailto:Ion.Buruiana@gmail.com" title="Email" class="social-link">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="tel:+37379026406" title="Telefon" class="social-link">
+          <i class="fas fa-phone"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/37379026406" class="whatsapp-float" target="_blank" title="Scrie pe WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'});" title="Sus"><i class="fas fa-chevron-up"></i></button>
+
+  <footer>
+    <p>&copy; 2025 Lucrări din Metal. Toate drepturile rezervate.</p>
+    <div class="footer-contact">
+      <i class="fas fa-phone-alt"></i> <a href="tel:+37379026406">+373 790 26 406</a> | 
+      <i class="fas fa-envelope"></i> <a href="mailto:Ion.Buruiana@gmail.com">Ion.Buruiana@gmail.com</a> | 
+      <i class="fas fa-map-marker-alt"></i> Str. Alexandru cel Bun, Călărași, Republica Moldova
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      document.getElementById('to-top').style.display = window.scrollY > 350 ? 'flex' : 'none';
+    });
+
+    document.getElementById('contactForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const formMessage = document.getElementById('formMessage');
+      
+      const data = {
+        nume: document.getElementById('nume').value,
+        email: document.getElementById('email').value,
+        telefon: document.getElementById('telefon').value,
+        mesaj: document.getElementById('mesaj').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          formMessage.textContent = '✅ ' + result.message;
+          formMessage.className = 'form-message success';
+          formMessage.style.display = 'block';
+          this.reset();
+        } else {
+          formMessage.textContent = '❌ Eroare: ' + result.error;
+          formMessage.className = 'form-message error';
+          formMessage.style.display = 'block';
+        }
+      } catch (error) {
+        formMessage.textContent = '⚠️ Eroare de conexiune. Asigură-te că backend-ul rulează!';
+        formMessage.className = 'form-message error';
+        formMessage.style.display = 'block';
+      }
+    };
+  </script>
+</body>
+</html>
+
